@@ -1,0 +1,245 @@
+CAMBIOS IMPLEMENTADOS - REDISEÑO JAGUAR HOUSE
+==============================================
+
+ARCHIVO: public/index.html
+========================
+
+1. TIPOGRAFÍAS (Líneas 10-15)
+   ANTES: Rajdhani, Space Grotesk
+   DESPUÉS: Poppins, Playfair Display, IBM Plex Mono
+
+   Google Fonts URL:
+   https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500
+
+2. HEADER (Líneas 18-36)
+   ANTES: Logo sin wrapper, nav simple
+   DESPUÉS:
+   - Logo envuelto en .logo-wrapper (nuevo)
+   - Clase .brand-name y .brand-sub
+   - Nav links con clase .nav-link
+   - CTA nav link con clase .cta-nav
+
+3. HERO SECTION (Líneas 42-84)
+   ANTES: Grid simple hero-grid
+   DESPUÉS:
+   - .hero-content (contenido principal)
+   - .hero-visual (tarjeta flotante)
+   - .hero-kicker con .kicker-icon (☆)
+   - .hero-title (nuevo)
+   - .hero-lead (nuevo)
+   - .hero-actions con .btn-primary y .btn-secondary
+   - .floating-card (tarjeta flotante)
+   - .card-glow (efecto de brillo)
+   - .stat-row con .stat
+
+4. SECCIONES (Líneas 89+)
+   ANTES: .eyebrow
+   DESPUÉS: .section-eyebrow (nuevo)
+
+   Estructura mejorada:
+   - .section-title con h2
+   - .manifesto-grid
+   - .card-grid con .card
+   - .timeline con .timeline-item
+   - .laboratorio-grid
+   - .lab-panel
+
+5. CTA SECTION (Líneas 240-255)
+   ANTES: Clases simples
+   DESPUÉS:
+   - .cta (sección)
+   - .cta-grid
+   - .cta-card
+   - .fineprint
+
+6. FOOTER (Líneas 260-269)
+   ANTES: Sin cambios estructurales
+   DESPUÉS:
+   - .site-footer
+   - .footer-grid
+   - .footer-links
+
+
+ARCHIVO: public/styles.css
+==========================
+
+1. VARIABLES CSS (Líneas 1-21)
+   ANTES: 8 variables simples
+   DESPUÉS: 21 variables bien organizadas
+
+   Nuevas variables:
+   --color-dark: #0a0a0f;
+   --color-darker: #05050a;
+   --color-surface: #1a1a2e;
+   --color-surface-light: #242842;
+   --color-accent-teal: #1dd4bf;
+   --color-accent-teal-dark: #0da89b;
+   --color-accent-gold: #fbbf24;
+   --color-accent-gold-dark: #f59e0b;
+   --color-accent-magenta: #d946ef;
+   --color-accent-magenta-light: #e879f9;
+   --color-text-primary: #f5f5f7;
+   --color-text-secondary: #b8b8bf;
+   --color-text-muted: #7f7f8a;
+   --color-stroke: rgba(255, 255, 255, 0.1);
+   --font-sans: 'Poppins', sans-serif;
+   --font-serif: 'Playfair Display', serif;
+   --font-mono: 'IBM Plex Mono', monospace;
+   --radius-base: 16px;
+   --radius-lg: 24px;
+   --radius-xl: 32px;
+
+2. BASE STYLES (Líneas 25-45)
+   - html: scroll-behavior smooth (NUEVO)
+   - body: Tipografía actualizada a Poppins
+   - Gradiente de fondo mejorado
+
+3. HEADER (Líneas 51-120)
+   NUEVO: Estilos completos para:
+   - .site-header (sticky header)
+   - .header-grid
+   - .brand y .logo-wrapper
+   - .brand-logo (con glow effect)
+   - .brand-name y .brand-sub
+   - .site-nav
+   - .nav-link (con underline animation)
+   - .cta-nav (botón especial)
+
+4. HERO (Líneas 122-235)
+   COMPLETAMENTE REESCRITO:
+   - Grid en dos columnas
+   - .hero-kicker con animación
+   - .hero-title con gradiente lineal
+   - .hero-lead mejorado
+   - .btn (base) con dos variantes:
+     * .btn-primary (gradiente teal→magenta)
+     * .btn-secondary (solo borde gold)
+   - .hero-meta con .meta-item
+   - .floating-card con:
+     * Animation: float-card (6s)
+     * Gradiente de fondo
+     * .card-glow (efecto brillo)
+   - .stat-row con .stat
+
+5. ANIMACIONES (Líneas 155-170)
+   NUEVAS:
+   @keyframes float-icon (3s, +/-4px)
+   @keyframes float-card (6s, +/-12px)
+
+6. SECCIONES (Líneas 237-315)
+   NUEVAS CLASES:
+   - .section (con padding)
+   - .section.alt (con gradiente)
+   - .section-title
+   - .section-eyebrow
+   - .manifesto-grid
+   - .card-grid
+   - .card (con hover effect)
+   - .timeline
+   - .timeline-item
+   - .checklist
+   - .lab-panel
+   - .lab-metrics
+
+7. CTA SECTION (Líneas 417-453)
+   NUEVAS:
+   - .cta (con gradiente de fondo)
+   - .cta-grid
+   - .cta-card
+   - .fineprint
+
+8. FOOTER (Líneas 455-476)
+   ACTUALIZADO:
+   - .site-footer
+   - .footer-grid
+   - .footer-links
+
+9. RESPONSIVE (Líneas 478-550)
+   MEJORADO:
+   - Breakpoints optimizados
+   - Grid responsivo
+   - Adaptaciones para mobile
+
+TOTAL: 698 líneas de CSS limpio y bien organizado
+
+
+CAMBIOS ESPECÍFICOS POR COLOR
+=============================
+
+TEAL VIBRANTE (#1dd4bf):
+- Nav link underline
+- Sección eyebrow (manifiesto)
+- Card borders on hover
+- Timeline left border (algunos)
+- Checklist checkmarks
+- Texto secundario en cards
+- Box shadows en CTAs
+
+GOLD CÁLIDO (#fbbf24):
+- Section eyebrows
+- Card h3 títulos
+- Timeline items titles
+- CTA nav border
+- Botones secondary
+
+MAGENTA MÍSTICO (#d946ef):
+- Gradiente en botones primary
+- Lab panel background
+- Lab metrics background
+- Acentos especiales
+
+NEGRO/OSCURO (#0a0a0f):
+- Fondo principal
+- Header background
+- Botón primary text
+
+
+CAMBIOS ESPECÍFICOS POR TIPOGRAFÍA
+===================================
+
+POPPINS (cuerpo):
+- body
+- .btn
+- .nav-link
+- .card p
+- .hero-lead
+- Todo el texto secundario
+
+PLAYFAIR DISPLAY (títulos):
+- h1 (.hero-title)
+- h2 (.section-title h2)
+- .floating-card h2
+- .cta-card h3
+- Todos los títulos principales
+
+IBM PLEX MONO (acentos):
+- Importado pero disponible para:
+  * Código en futuras secciones
+  * Elementos técnicos
+
+
+VALIDACIÓN CHECKLIST
+====================
+✓ HTML semántico y bien estructurado
+✓ CSS modular con variables
+✓ Animaciones suaves (0.3s ease)
+✓ Responsive design completo
+✓ Colores de marca consistentes
+✓ Tipografías legibles
+✓ Logo integrado visualmente
+✓ Sin dependencias externas (excepto Google Fonts)
+✓ Código limpio y comentado
+✓ Hover states interactivos
+✓ Performance optimizado
+
+
+NOTAS TÉCNICAS
+==============
+- Todos los gradientes usan linear-gradient
+- Box shadows incluyen offset-y y blur
+- Transiciones usan ease timing function
+- Media queries en 1024px y 640px
+- CSS Grid para layouts
+- Flexbox para alineación
+- Variables CSS para personalización fácil
+
