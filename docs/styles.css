@@ -518,6 +518,22 @@ ul { list-style: none; }
 .footer-portal {
     background: var(--bg-deep);
     justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#tunnel-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.relative-z {
+    position: relative;
+    z-index: 2;
 }
 
 .final-call {
@@ -568,11 +584,11 @@ ul { list-style: none; }
 .marquee-inner span {
     font-size: 8rem;
     font-weight: 900;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(29, 212, 191, 0.2); /* Teal stroke subtle */
+    color: rgba(29, 212, 191, 0.05); /* Relleno sutil teal */
+    -webkit-text-stroke: 1px rgba(29, 212, 191, 0.4); /* Borde un poco más visible */
     text-transform: uppercase;
     white-space: nowrap;
-    opacity: 0.6;
+    opacity: 0.8;
 }
 
 /* --- MEDIA QUERIES --- */
